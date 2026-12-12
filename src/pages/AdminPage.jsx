@@ -107,7 +107,8 @@ const AdminPage = () => {
 
     const [statistics, setStatistics] = useState({
         totalUsers: 0,
-        fundItemsValue: 0
+        fundItemsValue: 0,
+        activitiesCount: 0
     });
 
     useEffect(() => {
@@ -157,12 +158,12 @@ const AdminPage = () => {
                                 <h2>{statistics.totalUsers || 0}</h2>
                             </div>
                             <div className="stat-card">
-                                <h4>Lượt truy cập hôm nay</h4>
-                                <h2>1</h2>
+                                <h4>Tổng số lượt truy cập</h4>
+                                <h2>{statistics.activitiesCount || 0}</h2>
                             </div>
                             <div className="stat-card">
                                 <h4>Quỹ đóng góp mới</h4>
-                                <h2>{statistics.fundItemsValue?.toLocaleString() || 0} VNĐ</h2>
+                                <h2>{statistics.total_value?.toLocaleString() || 0} VNĐ</h2>
                             </div>
                         </div>
                     )}

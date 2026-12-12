@@ -258,7 +258,7 @@ const MainContent = () => {
                                     </div>
 
                                     <div className="info-group">
-                                        <span className="info-label">Đã tiếp nhận trong năm 2023</span>
+                                        <span className="info-label">Đã tiếp nhận trong năm 2026</span>
                                         <span className="info-value">3.51 tỷ đồng</span>
                                     </div>
                                 </div>

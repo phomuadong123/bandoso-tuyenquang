@@ -151,11 +151,44 @@ app.get("/api/dashboard", async (req, res) => {
       LEFT JOIN receipt_items ri ON ri.receipt_id = r.id
     `);
 
+    const [[statisticsRow]] = await pool.query(
+      "SELECT activities_count FROM statistics ORDER BY id DESC LIMIT 1",
+    );
+
     res.json({
       totalUsers: userRow.totalUsers,
-      fundItemsValue: fundRow.items 
+      fundItemsValue: fundRow.items,
+      activitiesCount: statisticsRow?.activities_count ?? 0,
     });
 
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post("/api/statistics/visit", async (req, res) => {
+  try {
+    const [result] = await pool.query(`
+      UPDATE statistics
+      SET activities_count = COALESCE(activities_count, 0) + 1
+      ORDER BY id DESC
+      LIMIT 1
+    `);
+
+    if (result.affectedRows === 0) {
+      await pool.query(
+        "INSERT INTO statistics (activities_count) VALUES (1)",
+      );
+    }
+
+    const [[statisticsRow]] = await pool.query(
+      "SELECT activities_count FROM statistics ORDER BY id DESC LIMIT 1",
+    );
+
+    res.json({
+      success: true,
+      activitiesCount: statisticsRow?.activities_count ?? 0,
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

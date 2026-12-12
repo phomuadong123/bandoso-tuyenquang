@@ -1,7 +1,7 @@
 import React from 'react';
 import { Facebook, Mail, Phone, MapPin } from 'lucide-react';
 
-const Footer = () => {
+const Footer = ({ activitiesCount }) => {
     return (
         <footer className="main-footer">
             <div className="footer-content glass-panel-dark">
@@ -30,6 +30,9 @@ const Footer = () => {
                             <img src="/images/zalo-logo.svg" alt="Zalo" width="24" />
                         </a>
                     </div>
+                    <p className="visit-count">
+                        Tổng lượt truy cập: <strong>{activitiesCount.toLocaleString('vi-VN')}</strong>
+                    </p>
                 </div>
             </div>
             <div className="footer-bottom">
